@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071525" />
+  <title>能源巡检指挥台</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="app.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <strong>能源巡检</strong>
+          <small>UAV COMMAND CENTER</small>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>运行总览</span></button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">◫</span><span>巡检任务</span><em>12</em></button>
+        <button class="nav-item" data-view="alerts"><span class="nav-icon">◈</span><span>缺陷中心</span><em class="danger-count">5</em></button>
+        <button class="nav-item" data-view="assets"><span class="nav-icon">◇</span><span>设备台账</span></button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▥</span><span>分析报告</span></button>
+      </nav>
+
+      <div class="nav-section-title">功能演示</div>
+      <nav class="demo-nav" aria-label="功能演示">
+        <button class="nav-item" data-view="workflow"><span class="nav-icon">↝</span><span>巡检交互流程</span></button>
+        <button class="nav-item" data-view="aiResults"><span class="nav-icon">◎</span><span>AI识别结果</span></button>
+        <button class="nav-item" data-view="workorders"><span class="nav-icon">▣</span><span>工单管理</span></button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">▦</span><span>数据算法分析</span></button>
+        <button class="nav-item" data-view="comparison"><span class="nav-icon">⇄</span><span>方案对比</span></button>
+        <button class="nav-item" data-view="portal"><span class="nav-icon">⌘</span><span>系统首页大屏</span></button>
+        <button class="nav-item" data-view="solarTwin"><span class="nav-icon">▤</span><span>光伏场站监控</span></button>
+        <button class="nav-item" data-view="aiMap"><span class="nav-icon">⌖</span><span>AI地图识别</span></button>
+        <button class="nav-item" data-view="uavSolution"><span class="nav-icon">✦</span><span>无人机解决方案</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="pilot-card">
+          <div class="pilot-avatar">李</div>
+          <div>
+            <strong>李晨</strong>
+            <small>运维管理员</small>
+          </div>
+          <span class="online-dot"></span>
+        </div>
+        <button class="settings-button" id="settingsButton"><span class="nav-icon">⚙</span>系统设置</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="breadcrumb">智慧能源 / <span id="breadcrumbCurrent">运行总览</span></p>
+          <h1 id="pageTitle">巡检态势总览</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="system-status"><span class="status-pulse"></span><span>系统在线</span><small>数据已同步</small></div>
+          <button class="icon-button" id="refreshButton" title="刷新数据">↻</button>
+          <button class="primary-button" id="createTaskButton"><span>＋</span> 创建巡检任务</button>
+        </div>
+      </header>
+
+      <section class="content-grid" id="overviewView">
+        <div class="hero-panel panel">
+          <div class="panel-heading hero-heading">
+            <div>
+              <div class="section-kicker">LIVE OPERATIONS</div>
+              <h2>实时巡检态势</h2>
+              <p>覆盖光伏、电力、风机三大新能源场景</p>
+            </div>
+            <div class="hero-filters">
+              <button class="filter-button active" data-scope="all">全部区域</button>
+              <button class="filter-button" data-scope="east">华东区域</button>
+              <button class="filter-button" data-scope="north">华北区域</button>
+            </div>
+          </div>
+          <div class="map-stage" aria-label="巡检区域示意图">
+            <div class="map-grid"></div>
+            <div class="map-orbit orbit-one"></div>
+            <div class="map-orbit orbit-two"></div>
+            <svg class="route-line" viewBox="0 0 860 365" preserveAspectRatio="none" role="img" aria-label="无人机巡检航线">
+              <path d="M54 284 C185 230 172 112 310 148 S452 287 566 220 S676 102 803 76" />
+              <path class="route-line-muted" d="M54 284 C185 230 172 112 310 148 S452 287 566 220 S676 102 803 76" />
+            </svg>
+            <div class="map-region region-east"><span>华东</span><b>03</b></div>
+            <div class="map-region region-north"><span>华北</span><b>02</b></div>
+            <div class="map-region region-west"><span>西北</span><b>01</b></div>
+            <div class="map-region region-south"><span>华南</span><b>04</b></div>
+            <div class="map-node node-one"><i></i><span>苏州光伏基地</span></div>
+            <div class="map-node node-two"><i></i><span>张北风场</span></div>
+            <div class="map-node node-three"><i></i><span>南昌输电线</span></div>
+            <div class="drone-marker"><span class="drone-ring"></span><span class="drone-glyph">✦</span></div>
+            <div class="map-legend"><span><i class="legend-green"></i>执行中</span><span><i class="legend-amber"></i>待处理</span><span><i class="legend-blue"></i>已完成</span></div>
+            <div class="map-focus-label" id="mapFocusLabel">全部区域 · 06 台飞行器执行中</div>
+            <div class="map-overlay-note"><span class="tiny-live"></span>航线同步中 <strong>00:18:42</strong></div>
+          </div>
+          <div class="hero-footer">
+            <div><span class="footer-label">当前作业区域</span><strong>华东新能源集群</strong></div>
+            <div><span class="footer-label">实时飞行器</span><strong>06 <small>/ 12</small></strong></div>
+            <div><span class="footer-label">今日覆盖面积</span><strong>1,284 <small>km²</small></strong></div>
+            <div><span class="footer-label">异常响应率</span><strong class="green-text">96.8%</strong></div>
+          </div>
+        </div>
+
+        <aside class="alerts-panel panel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">ALERT QUEUE</div><h2>异常告警</h2></div>
+            <button class="text-button" data-view-link="alerts">查看全部 <span>→</span></button>
+          </div>
+          <div class="alert-summary"><strong id="alertCount">05</strong><span>项待处理告警</span><small>较昨日 <b>↓ 12%</b></small></div>
+          <div class="alert-list" id="alertList"></div>
+          <button class="outline-button full-width" id="acknowledgeButton">批量标记已读</button>
+        </aside>
+
+        <section class="metric-strip" aria-label="关键指标">
+          <article class="metric-card panel"><div class="metric-icon teal">↗</div><div><span>今日巡检任务</span><strong>18 <small>项</small></strong><em class="up">↑ 16.7%</em></div><div class="sparkline teal-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card panel"><div class="metric-icon amber">⌁</div><div><span>AI识别准确率</span><strong>93.4<small>%</small></strong><em class="up">↑ 2.4%</em></div><div class="sparkline amber-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card panel"><div class="metric-icon blue">◌</div><div><span>设备在线率</span><strong>98.2<small>%</small></strong><em class="up">↑ 0.8%</em></div><div class="sparkline blue-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card panel"><div class="metric-icon violet">◇</div><div><span>已节省人工时</span><strong>2,816 <small>h</small></strong><em class="up">↑ 21.3%</em></div><div class="sparkline violet-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </section>
+
+        <section class="tasks-panel panel">
+          <div class="panel-heading"><div><div class="section-kicker">TASK MONITOR</div><h2>巡检任务</h2></div><div class="heading-actions"><button class="filter-button active">全部</button><button class="filter-button">执行中</button><button class="filter-button">已完成</button><button class="text-button" data-view-link="tasks">任务管理 <span>→</span></button></div></div>
+          <div class="task-table-wrap"><table class="task-table"><thead><tr><th>任务名称</th><th>场景</th><th>执行区域</th><th>负责人</th><th>进度</th><th>状态</th><th></th></tr></thead><tbody id="taskTableBody"></tbody></table></div>
+        </section>
+
+        <section class="preview-panel panel">
+          <div class="panel-heading"><div><div class="section-kicker">PLATFORM PREVIEW</div><h2>功能资料</h2></div><button class="text-button" id="previewButton">打开预览 <span>↗</span></button></div>
+          <div class="preview-media"><img src="imgs/1_platform.png" alt="仓库原有平台功能截图" /></div>
+          <div class="preview-caption"><strong>一体化巡检平台</strong><span>平台架构与核心功能总览</span></div>
+        </section>
+      </section>
+
+      <section class="secondary-view panel hidden" id="secondaryView">
+        <div class="panel-heading"><div><div class="section-kicker" id="secondaryKicker">TASK CENTER</div><h2 id="secondaryTitle">巡检任务</h2><p id="secondaryDescription">统一管理创建、执行和验收流程。</p></div><button class="primary-button" id="secondaryCreateButton">＋ 创建任务</button></div>
+        <div class="secondary-content" id="secondaryContent"></div>
+      </section>
+
+      <footer class="app-footer"><span>能源巡检指挥台 · Demo Mode</span><span>数据更新时间：2026-08-05 18:36:12</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="section-kicker">NEW OPERATION</div><h2 id="modalTitle">创建巡检任务</h2></div><button class="close-button" id="closeModalButton">×</button></div>
+      <form id="taskForm">
+        <label>任务名称<input name="name" required value="华东新能源集群例行巡检" /></label>
+        <div class="form-row"><label>巡检场景<select name="scene"><option value="光伏">光伏电站</option><option value="电力">电网线路</option><option value="风机">风电场</option></select></label><label>执行区域<select name="area"><option>苏州光伏基地</option><option>张北风场</option><option>南昌输电线</option></select></label></div>
+        <label>航线方案<select name="routePlan"><option>标准网格航线</option><option>重点区域环绕</option><option>断点续飞航线</option></select></label>
+        <div class="modal-note"><span>i</span>提交后将进入任务队列，演示模式下会立即显示在列表中。</div>
+        <div class="modal-actions"><button type="button" class="outline-button" id="cancelModalButton">取消</button><button type="submit" class="primary-button">创建任务</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="taskDetailModal" role="dialog" aria-modal="true" aria-labelledby="taskDetailTitle">
+    <div class="modal detail-modal">
+      <div class="modal-head"><div><div class="section-kicker">TASK DETAIL</div><h2 id="taskDetailTitle">巡检任务详情</h2></div><button class="close-button" id="closeTaskDetailButton" aria-label="关闭任务详情">×</button></div>
+      <div id="taskDetailContent"></div>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal preview-modal">
+      <div class="modal-head"><div><div class="section-kicker">PLATFORM PREVIEW</div><h2 id="previewTitle">一体化巡检平台</h2></div><button class="close-button" id="closePreviewButton" aria-label="关闭功能预览">×</button></div>
+      <div class="preview-lightbox"><img id="previewImage" src="imgs/1_platform.png" alt="一体化巡检平台功能截图" /></div>
+      <div class="preview-meta"><span id="previewMetaText">仓库原有功能资料 · 关闭弹窗即可返回无人机总览</span><button class="outline-button" id="openArchitectureButton">查看技术架构图</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script type="module" src="three-demo.js"></script>
+</body>
+</html>
