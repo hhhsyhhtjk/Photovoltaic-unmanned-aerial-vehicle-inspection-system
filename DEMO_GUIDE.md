@@ -46,3 +46,9 @@ python -m http.server 5173 -d src/main/resources/static
 6. 点击“场景演示”：展示补充的系统首页、光伏场站、AI 地图和解决方案参考页。
 
 页面右下角的 `Demo Mode` 表示这是一套用于展示的本地模拟数据；补充的 4 个场景页是用户提供的参考资料，不代表生产环境已接入真实无人机或 AI 模型。
+
+## GitHub 远程观看
+
+GitHub Pages 发布地址：<https://hhhsyhhtjk.github.io/Photovoltaic-unmanned-aerial-vehicle-inspection-system/>
+
+仓库通过 `.github/workflows/pages.yml` 自动发布 `src/main/resources/static`，无需启动 Java 后端即可观看前端演示；创建任务等需要后端的操作会自动回退到本地演示模式。
